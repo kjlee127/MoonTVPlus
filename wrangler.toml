@@ -5,28 +5,27 @@ main = "./cloudflare-worker.ts"
 minify = true
 keep_vars = true
 
-# 静态资源配置
+# Cloudflare Workers Assets
 [assets]
-directory = ".openNext/assets"
+directory = ".open-next/assets"
 binding = "ASSETS"
 
-# D1 数据库绑定：保持现有数据库 ID，由 GitHub Actions secret 注入
+# Existing production D1 database; the deployment workflow injects its ID.
 [[d1_databases]]
 binding = "DB"
 database_name = "moontvplus"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 
-# 内部观影室 Durable Object
+# Preserve the existing internal watch-room Durable Object.
 [[durable_objects.bindings]]
 name = "WATCH_ROOM"
 class_name = "WatchRoomHub"
 
-# 首次注册观影室 DO；如果 v1 已应用，Wrangler 会识别并跳过
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["WatchRoomHub"]
 
-# 非敏感运行时配置；敏感的 CRON_PASSWORD 已单独存为 Cloudflare Secret
+# Keep the existing production runtime settings. Scheduled Cron remains disabled.
 [vars]
 WATCH_ROOM_ENABLED = "true"
 WATCH_ROOM_SERVER_TYPE = "internal"
